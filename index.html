@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <title>MemoirME: Tết Con Cừu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Berkshire+Swash&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: #2c1a5b;
+        }
+        .font-berkshire {
+            font-family: 'Berkshire Swash', cursive;
+        }
+        
+        #loader {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background-color: #2c1a5b;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s ease-out;
+        }
+        #loader.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            transform: scale(0);
+            animation: ripple-effect 600ms linear;
+            background-color: rgba(255, 255, 255, 0.7);
+        }
+        @keyframes ripple-effect {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* --- New Transition Animations --- */
+        @keyframes zoom-out-fade {
+            from { transform: scale(1); opacity: 1; }
+            to { transform: scale(0.95); opacity: 0; }
+        }
+        @keyframes zoom-in-fade {
+            from { transform: scale(1.05); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        @keyframes zoom-out-fade-reverse {
+            from { transform: scale(1); opacity: 1; }
+            to { transform: scale(1.05); opacity: 0; }
+        }
+        @keyframes zoom-in-fade-reverse {
+            from { transform: scale(0.95); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .zoom-out-fade { animation: zoom-out-fade 0.4s ease-in-out forwards; will-change: transform, opacity; }
+        .zoom-in-fade { animation: zoom-in-fade 0.4s ease-in-out forwards; will-change: transform, opacity; }
+        .zoom-out-fade-reverse { animation: zoom-out-fade-reverse 0.4s ease-in-out forwards; will-change: transform, opacity; }
+        .zoom-in-fade-reverse { animation: zoom-in-fade-reverse 0.4s ease-in-out forwards; will-change: transform, opacity; }
+
+        @keyframes fade-in {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+        @keyframes fade-out {
+            0% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+        
+        .fade-in { animation: fade-in 0.5s forwards; will-change: opacity; }
+        .fade-out { animation: fade-out 0.5s forwards; will-change: opacity; }
+
+
+        /* --- Animations for liveliness --- */
+        @keyframes petal-fall {
+            0% {
+                transform: translateY(-100%) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0.8;
+            }
+        }
+        .animate-petal-fall {
+            animation-name: petal-fall;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% {
+                box-shadow: 0 0 12px #a78bfa, 0 0 24px #a78bfa;
+            }
+            50% {
+                box-shadow: 0 0 24px #7d54f8, 0 0 48px #7d54f8;
+            }
+        }
+        .animate-pulse-glow {
+            animation: pulse-glow 3s infinite ease-in-out;
+        }
+        
+        .bg-deep-space {
+            background-image: linear-gradient(to bottom right, #2c1a5b, #7d54f8, #ff3071);
+        }
+
+        .grain-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyBAMAAADsEZWCAAAAFVBMVEV/v//+/v7+/v79/f38/Pz7+/v6+vqSP8kNAAAAbklEQVR42mP4QPiAAn4BIGQhZAB1P8g/9v83f/3/B//v//H/s3/G/9v/I/9//w/+//kf/D/7f/y//f/qf+T/6X/c/+X/mf+3/1P/d//P/p//D//P/M/+H/2f/3/+H//f/L/4f/7//A8A/QAzpBT+RHLsLwAAAABJRU5ErkJggg==');
+            opacity: 0.05;
+            z-index: 999;
+        }
+
+        @keyframes star-twinkle {
+          0% { transform: scale(0.5); opacity: 0.5; }
+          50% { transform: scale(1.2); opacity: 1; }
+          100% { transform: scale(0.5); opacity: 0.5; }
+        }
+
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "gsap": "https://esm.sh/gsap@^3.14.2"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="bg-[#2c1a5b]">
+    <div id="loader">
+      <div class="w-40 h-56">
+        <svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(100, 290)">
+            <g class="mascot-float">
+              <!-- Trunk -->
+              <path d="M0,0 V-75" stroke="#5D4037" stroke-width="8" fill="none" stroke-linecap="round" />
+              
+              <!-- Branches -->
+              <g>
+                <path d="M0,-70 C10,-90 30,-100 50,-120" stroke="#5D4037" stroke-width="5" fill="none" stroke-linecap="round" />
+                <path d="M0,-50 C-10,-75 -30,-80 -60,-100" stroke="#5D4037" stroke-width="5" fill="none" stroke-linecap="round" />
+                <path d="M-60,-100 C-75,-110 -80,-125 -75,-140" stroke="#5D4037" stroke-width="3" fill="none" stroke-linecap="round" />
+                <path d="M50,-120 C65,-130 75,-145 70,-160" stroke="#5D4037" stroke-width="3" fill="none" stroke-linecap="round" />
+                <path d="M0,-25 C 15, -35, 20, -50, 30, -60" stroke="#5D4037" stroke-width="4" fill="none" stroke-linecap="round" />
+              </g>
+    
+              <!-- Blossoms -->
+              <g>
+                <g transform="translate(50, -120)"><circle r="6" fill="#a78bfa"/><circle r="2" fill="#fef5fa"/></g>
+                <g transform="translate(-60, -100)"><circle r="6" fill="#ff3071"/><circle r="2" fill="#fef5fa"/></g>
+                <g transform="translate(-75, -140)"><circle r="7" fill="#fef5fa"/><circle r="2.5" fill="#a78bfa"/></g>
+                <g transform="translate(70, -160)"><circle r="7" fill="#a78bfa"/><circle r="2.5" fill="#ff3071"/></g>
+                <g transform="translate(30, -60)"><circle r="5" fill="#ff3071"/><circle r="1.5" fill="#fef5fa"/></g>
+                <g transform="translate(57.5, -127.5)"><circle r="4" fill="#fef5fa"/><circle r="1.5" fill="#a78bfa"/></g>
+                <g transform="translate(-67.5, -107.5)"><circle r="4" fill="#a78bfa"/><circle r="1.5" fill="#ff3071"/></g>
+                <g transform="translate(-80, -145)"><circle r="5" fill="#ff3071"/><circle r="2" fill="#fef5fa"/></g>
+                <g transform="translate(75, -165)"><circle r="5" fill="#fef5fa"/><circle r="2" fill="#a78bfa"/></g>
+                <g transform="translate(35, -67.5)"><circle r="3.5" fill="#a78bfa"/><circle r="1" fill="#ff3071"/></g>
+              </g>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <p class="text-[#fef5fa] text-lg font-semibold">Đang tải...</p>
+    </div>
+    <div id="root"></div>
+    <div class="grain-overlay"></div>
+    <script type="module" src="/index.tsx"></script>
+</body>
+</html>
